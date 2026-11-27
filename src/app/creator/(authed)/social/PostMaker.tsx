@@ -11,6 +11,7 @@ import type { LibraryItem } from "@/lib/creator/library";
 import { pillarTagClsFor, type CoreMessage, type Pillar } from "@/lib/creator/pillars";
 import { CAPTION_LIMITS, PLATFORM_LABELS, PUBLISHES, SOCIAL_PLATFORMS, isSocialPlatform, type SocialPlatform } from "@/lib/creator/social";
 import { studio } from "@/studio.config";
+import { BLOG_ONE } from "@/lib/creator/blog-words";
 
 /*
   Post maker. Three steps down the left, the live post on the right.
@@ -225,7 +226,7 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
               </select>
               <label className="ui-label">What this post is about</label>
               <input className="ui-input" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="first light on the Bells, late September" />
-              <label className="ui-label">Promote a blog post (id)</label>
+              <label className="ui-label">Promote a {BLOG_ONE} (id)</label>
               <input className="ui-input" placeholder="m07" value={musingId} onChange={(e) => setMusingId(e.target.value.trim())} />
               <div className="ui-hint">Changes here apply the next time you press Write 5 more.</div>
             </details>

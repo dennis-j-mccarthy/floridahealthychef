@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, download, errText } from "@/lib/creator/client";
 import { openPanel } from "@/components/creator/TwoAccordion";
 import { studio } from "@/studio.config";
+import { BLOG_ONE, BLOG_MANY } from "@/lib/creator/blog-words";
 
 export type Card = { id: string; title: string; date: string; img: string | null; excerpt: string; published: boolean; starred: boolean; usedIn: string | null };
 
@@ -34,15 +35,15 @@ export default function MusingCardsClient({ cards: initial, db, ai }: { cards: C
   return (
     <section className="mc" aria-labelledby="mc-title">
       <div className="mc__head">
-        <h2 id="mc-title">Your blog posts <span className="cr-h2sub">· {live} live{cards.length - live ? ` · ${cards.length - live} draft${cards.length - live === 1 ? "" : "s"}` : ""}{starred.length ? ` · ${starred.length} starred for the newsletter` : ""}</span></h2>
+        <h2 id="mc-title">Your {BLOG_MANY} <span className="cr-h2sub">· {live} live{cards.length - live ? ` · ${cards.length - live} draft${cards.length - live === 1 ? "" : "s"}` : ""}{starred.length ? ` · ${starred.length} starred for the newsletter` : ""}</span></h2>
         <div className="ui-row">
-          <button type="button" className="btn btn--gold ui-btn-xs" disabled={!db || !starred.length} onClick={() => setOpen(true)} title={starred.length ? "" : "Star a post first"}>Make newsletter{starred.length ? ` (${starred.length})` : ""}</button>
+          <button type="button" className="btn btn--gold ui-btn-xs" disabled={!db || !starred.length} onClick={() => setOpen(true)} title={starred.length ? "" : `Star a ${BLOG_ONE} first`}>Make newsletter{starred.length ? ` (${starred.length})` : ""}</button>
           <Link className="btn btn--ghost ui-btn-xs" href="/creator/blog/posts">Manage all →</Link>
         </div>
       </div>
       {err && <p className="au-err">{err}</p>}
       <div className="mc__grid">
-        <button type="button" className="mc__card mc__card--new" onClick={() => openPanel("write")}><span className="mc__plus">+</span><b>New blog post</b><span>Open the writer, from a note or from nothing.</span></button>
+        <button type="button" className="mc__card mc__card--new" onClick={() => openPanel("write")}><span className="mc__plus">+</span><b>New {BLOG_ONE}</b><span>Open the writer, from a note or from nothing.</span></button>
         {cards.map((c) => (
           <article key={c.id} className={`mc__card${c.starred ? " is-starred" : ""}`}>
             <div className="mc__img">

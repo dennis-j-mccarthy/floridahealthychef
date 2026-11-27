@@ -46,6 +46,9 @@ export const studio: StudioConfig = {
     blog: {
       label: "Blog",
       singular: "post",
+      // Beth calls them blogs, not posts.
+      one: "blog",
+      many: "blogs",
       path: "/blog",
       managePath: "/admin/blog",
       writerRole: "You write Beth McCarthy's blog posts for Beautiful Foods by Beth: warm, first-person, practical pieces about seasonal Southwest Florida ingredients, healthy cooking that tastes genuinely good, and life as a personal chef. Lead with flavor; name the ingredient and the season; give the reader one thing to cook or try tonight. Plain prose, no headings, no bullet points. No diet-culture language, no nutrition jargon. End on something true, not a pitch.",

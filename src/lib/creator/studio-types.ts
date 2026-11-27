@@ -65,7 +65,7 @@ export interface BrandFacts {
    */
   og?: { font?: string; accent?: string; accent2?: string; ink?: string; paper?: string; domain?: string; /** "text" prints the site name instead of the logo (for logos that do not survive being turned white) */ wordmark?: "logo" | "text" };
   /** The blog's public name and path: Musings at /musings, Blog at /blog, Journal at /journal */
-  blog: { label: string; singular: string; path: string; writerRole: string; categories?: Array<{ id: string; label: string }>; /** Studio page that manages every post (site-specific) */ managePath?: string;
+  blog: { label: string; singular: string; /** UI words for one entry / several; default "blog post" / "blog posts" */ one?: string; many?: string; path: string; writerRole: string; categories?: Array<{ id: string; label: string }>; /** Studio page that manages every post (site-specific) */ managePath?: string;
     /**
      * Pictures → the long form behind one picture: a recipe for a chef, the
      * story of a plate for a photographer. Claude writes it from the picture

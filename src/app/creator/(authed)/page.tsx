@@ -3,6 +3,7 @@ import { getRunningNow } from "@/lib/creator/running-now";
 import { fmtDay, fmtTime, getPlanSettings, getWeeklyPlan, weekStart, WEEKDAYS, type PlanItem } from "@/lib/creator/plan";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import WeekClient from "./WeekClient";
+import { BlogOne } from "@/lib/creator/blog-words";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
   If no plan exists yet the page says so and points at Plan.
 */
 
-const KIND_LABEL: Record<PlanItem["kind"], string> = { post: "Post", newsletter: "Newsletter", email: "Email", blog: "Blog post", leads: "Leads", plan: "Plan" };
+const KIND_LABEL: Record<PlanItem["kind"], string> = { post: "Post", newsletter: "Newsletter", email: "Email", blog: BlogOne, leads: "Leads", plan: "Plan" };
 
 export default async function ThisWeek() {
   const start = weekStart();

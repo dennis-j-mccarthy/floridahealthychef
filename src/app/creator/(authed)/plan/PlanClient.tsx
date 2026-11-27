@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WEEKDAYS, type Autonomy, type PlanSettings, type Weekday } from "@/lib/creator/plan-types";
+import { BLOG_ONE } from "@/lib/creator/blog-words";
 
 /*
   Tool 9 · Plan. Dials on the left, autonomy ladder + "next plan" on the right.
@@ -87,7 +88,7 @@ export default function PlanClient({ initial, nextPlan }: { initial: PlanSetting
         <Dial label="Leads" sub="find new people · not switched on yet">
           <Seg options={LEADS_OPTIONS} value={s.leads.cadence} onChange={(v) => up("leads", { cadence: v })} />
         </Dial>
-        <Dial label="Blog" sub="a new blog post">
+        <Dial label="Blog" sub={`a new ${BLOG_ONE}`}>
           <Seg options={BLOG_OPTIONS} value={s.blog.cadence} onChange={(v) => up("blog", { cadence: v })} />
         </Dial>
         <Dial label="The plan arrives" sub="by email and on the home screen">
