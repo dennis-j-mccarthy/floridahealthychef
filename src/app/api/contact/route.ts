@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { emailInquiry } from "@/lib/contactEmail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -30,22 +31,20 @@ export async function POST(request: Request) {
     );
   }
 
-  // TODO: wire up email delivery (e.g. Resend) — send the submission
-  // (firstName, lastName, email, phone, service, message) to Beth's inbox.
-  // Requires RESEND_API_KEY + a verified sending domain.
+  const inquiry = {
+    firstName: String(body.firstName ?? "").trim(),
+    lastName: String(body.lastName ?? "").trim(),
+    email,
+    phone: String(body.phone ?? "").trim(),
+    service: String(body.service ?? "").trim(),
+    message,
+  };
 
-  // Until then, submissions are captured to .data/contacts.json and shown
-  // in the /admin dashboard.
-  await prisma.contactMessage.create({
-    data: {
-      firstName: String(body.firstName ?? "").trim(),
-      lastName: String(body.lastName ?? "").trim(),
-      email,
-      phone: String(body.phone ?? "").trim(),
-      service: String(body.service ?? "").trim(),
-      message,
-    },
-  });
+  // Saved first so nothing is lost if email fails; it shows in /admin either way.
+  await prisma.contactMessage.create({ data: inquiry });
+
+  // Then emailed to Beth (Resend). A failure is logged, not shown to the visitor.
+  await emailInquiry(inquiry);
 
   return NextResponse.json({ ok: true });
 }
