@@ -22,10 +22,21 @@ const WEBFLOW_REDIRECTS = [
   { source: "/utility-pages/:slug", destination: "/" },
 ].map((r) => ({ ...r, permanent: true }));
 
+// The older /admin studio's tools that the new studio (/creator) replaces.
+// Temporary redirects: /admin keeps gallery uploads, the blog list and editor.
+const OLD_STUDIO_REDIRECTS = [
+  { source: "/admin/social", destination: "/creator/social" },
+  { source: "/admin/essence", destination: "/creator/essence" },
+  { source: "/admin/search", destination: "/creator/search?open=competitors" },
+  { source: "/admin/landing", destination: "/creator/search?open=landing" },
+  { source: "/admin/blog/generate", destination: "/creator/blog" },
+  { source: "/admin/blog/ideas", destination: "/creator/blog" },
+].map((r) => ({ ...r, permanent: false }));
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   async redirects() {
-    return WEBFLOW_REDIRECTS;
+    return [...WEBFLOW_REDIRECTS, ...OLD_STUDIO_REDIRECTS];
   },
   images: {
     remotePatterns: [

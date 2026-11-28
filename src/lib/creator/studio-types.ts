@@ -124,6 +124,8 @@ export interface StudioConfig {
   offer: OfferFacts;
   brand: BrandFacts;
   meta: MetaFacts;
+  /** Subtitle of Search → Keywords (Castellino: "the phrases to own · gifts first"); default "the phrases to own" */
+  searchKeywordsSub?: string;
   seo: SeoFacts;
   /** Platform briefs override; owner name is substituted by the shared code */
   platformBrief?: Partial<Record<SocialPlatform, string>>;
