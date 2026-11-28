@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   if (!post) return { title: "Blog" };
   return pageMetadata({
-    title: post.title,
+    // Old Webflow title pattern, kept for search rankings.
+    title: `${post.title} | Southwest Florida Personal Chef | Naples, Estero, Bonita`,
+    absoluteTitle: true,
     description: post.excerpt,
     path: `/blog/${slug}`,
     type: "article",

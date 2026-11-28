@@ -19,7 +19,9 @@ export async function generateMetadata({
   const recipe = getRecipe(slug);
   if (!recipe) return { title: "Recipe Not Found" };
   return pageMetadata({
-    title: recipe.title,
+    // Old Webflow title pattern, kept for search rankings.
+    title: `${recipe.title} | Southwest Florida Personal Chef - Naples, Estero, Bonita`,
+    absoluteTitle: true,
     description:
       recipe.intro ??
       `${recipe.title} — a Beautiful Foods by Beth recipe crafted with organic ingredients.`,

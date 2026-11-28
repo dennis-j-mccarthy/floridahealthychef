@@ -6,7 +6,9 @@ import GalleryLightbox, {
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gallery",
+  // Old Webflow title, kept for search rankings (spacing tidied).
+  title: "Gallery of Healthy Foods | Personal Chef, Beth McCarthy | Southwest Florida | SWFL | Bonita, Estero, Naples, Fort Myers",
+  absoluteTitle: true,
   description:
     "A visual gallery of beautiful, healthy dishes crafted by Certified Natural Chef Beth McCarthy.",
   path: "/gallery",

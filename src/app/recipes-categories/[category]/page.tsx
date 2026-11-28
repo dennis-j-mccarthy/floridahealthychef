@@ -22,7 +22,9 @@ export async function generateMetadata({
   const cat = recipeCategories.find((c) => c.slug === category);
   if (!cat) return { title: "Recipes" };
   return pageMetadata({
-    title: `${cat.label} Recipes`,
+    // Old Webflow title pattern, kept for search rankings ("CHef" typo fixed).
+    title: `${cat.label} | Southwest Florida Healthy Personal Chef | Naples, Estero, Bonita`,
+    absoluteTitle: true,
     description: `Beautiful ${cat.label} foods by Beth — organic recipes crafted with the food-as-medicine philosophy at heart.`,
     path: `/recipes-categories/${cat.slug}`,
   });

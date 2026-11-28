@@ -4,7 +4,9 @@ import ContactForm from "./ContactForm";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  // Old Webflow title, kept for search rankings (spacing tidied).
+  title: "Contact Southwest Florida's Healthy Personal Chef, Beth McCarthy | Bonita, Estero, Naples, Fort Myers",
+  absoluteTitle: true,
   description:
     "Schedule a complimentary 20-minute consultation with Certified Natural Chef Beth McCarthy. Serving Naples, Bonita, Estero, Fort Myers, and Punta Gorda.",
   path: "/contact",

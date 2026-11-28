@@ -5,7 +5,9 @@ import { recipes } from "@/data/recipes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Beth",
+  // Old Webflow title, kept for search rankings (spacing tidied).
+  title: "About Healthy Personal Chef, Beth McCarthy | Southwest Florida | SWFL | Bonita, Estero, Naples, Fort Myers",
+  absoluteTitle: true,
   description:
     "Meet Beth McCarthy, Southwest Florida's healthiest Personal Chef. As your Personal Chef and wellness partner, together, we'll create healthy new eating and lifestyle choices that nourish every aspect of your life.",
   path: "/about",

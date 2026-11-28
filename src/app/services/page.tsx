@@ -3,7 +3,9 @@ import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  // Old Webflow title, kept for search rankings (spacing tidied).
+  title: "Personal Chef Services | Beth McCarthy | Southwest Florida | SWFL | Bonita, Estero, Naples, Fort Myers",
+  absoluteTitle: true,
   description:
     "Explore services offered by Beth, including Personal Chef Services, catering and more!",
   path: "/services",
