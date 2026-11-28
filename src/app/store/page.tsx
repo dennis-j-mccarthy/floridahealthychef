@@ -15,7 +15,7 @@ export default function StorePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-light pt-44 pb-16">
+      <section className="bg-light pt-[200px] md:pt-[264px] pb-16">
         <div className="mx-auto max-w-[1200px] px-6 text-center">
           <p className="font-[family-name:var(--font-great-vibes)] text-xl text-olive">
             Shop

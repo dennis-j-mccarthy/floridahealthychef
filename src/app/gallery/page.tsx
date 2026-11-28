@@ -35,7 +35,7 @@ export default async function GalleryPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary/10 via-light to-blush/20 pt-44 pb-20">
+      <section className="bg-gradient-to-br from-primary/10 via-light to-blush/20 pt-[200px] md:pt-[264px] pb-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-[family-name:var(--font-great-vibes)] text-xl text-olive">
             Visual Feast

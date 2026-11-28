@@ -106,7 +106,7 @@ export default async function LandingPageRoute(props: RouteProps) {
       {!preview && schema.map((x, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLd(x)} />)}
 
       {/* HERO */}
-      <header className="bg-gradient-to-br from-blush/20 via-light to-primary/10 pt-36 pb-16 md:pt-44 md:pb-20">
+      <header className="bg-gradient-to-br from-blush/20 via-light to-primary/10 pt-[200px] pb-16 md:pt-[264px] md:pb-20">
         {preview && (
           <div role="status" className="mx-auto mb-8 max-w-[1200px] px-6">
             <p className="rounded-xl border border-sun/40 bg-sun-soft px-4 py-3 text-sm text-dark">

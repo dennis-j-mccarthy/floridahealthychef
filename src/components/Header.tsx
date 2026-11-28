@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const servicesDropdown: { href: string; label: string; external?: boolean }[] = [
   { href: "/services#personal-chef", label: "Personal Chef Services" },
@@ -33,18 +33,27 @@ const servicesDropdown: { href: string; label: string; external?: boolean }[] = 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  // Big logo at the top of the page; it shrinks once the visitor scrolls.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 z-50 w-full bg-white shadow-sm">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-3">
-        {/* Logo */}
-        <Link href="/">
+    <header className={`fixed top-0 z-50 w-full bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
+      <div className={`mx-auto flex max-w-[1200px] items-center justify-between px-6 transition-[padding] duration-300 ${scrolled ? "py-2" : "py-3"}`}>
+        {/* Logo: 128px (phone) / 192px (desktop) at the top, 64 / 80px once scrolled; a light sweep shimmers across it */}
+        <Link href="/" className="logo-shimmer">
           <Image
             src="/images/logo.png"
             alt="JWB - Joyful Wellness with Beth"
-            width={160}
-            height={160}
-            className="h-24 w-auto"
+            width={384}
+            height={266}
+            sizes="(min-width: 768px) 280px, 190px"
+            className={`block w-auto transition-[height] duration-300 ease-out ${scrolled ? "h-16 md:h-20" : "h-32 md:h-48"}`}
             priority
           />
         </Link>

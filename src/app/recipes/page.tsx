@@ -15,7 +15,7 @@ export default function RecipesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-light pt-44 pb-16">
+      <section className="bg-light pt-[200px] md:pt-[264px] pb-16">
         <div className="mx-auto max-w-[1200px] px-6 text-center">
           <h1 className="text-4xl font-normal text-dark md:text-5xl">
             Beautiful Foods by Beth
