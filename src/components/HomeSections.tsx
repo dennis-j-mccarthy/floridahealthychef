@@ -149,13 +149,17 @@ export default function HomeSections() {
       </section>
 
       {/* Full-width Consultation CTA Bar */}
-      <section className="bg-olive py-5">
-        <div className="text-center">
+      <section className="bg-olive py-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-center gap-5 px-6 text-center md:flex-row md:gap-10">
+          <p className="text-lg font-light text-white md:text-xl">
+            Curious what a week of Beth&apos;s cooking would look like for you?
+          </p>
           <Link
             href="/contact"
-            className="text-base font-light text-white tracking-wide hover:text-white/80"
+            className="group inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-base font-semibold text-olive shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-xl"
           >
-            Schedule a complimentary 20 minute consultation
+            Schedule a free 20 minute consultation
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
           </Link>
         </div>
       </section>
@@ -224,17 +228,21 @@ export default function HomeSections() {
           <h2 className="text-2xl font-normal text-dark mb-10">
             As Featured In...
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
             {mediaLogos.map((logo) => (
-              <div key={logo.name} className="flex justify-center">
-                <Image
-                  src={logo.image}
-                  alt={logo.name}
-                  width={200}
-                  height={100}
-                  className="h-40 w-auto object-contain"
-                />
-              </div>
+              <figure key={logo.name} className="group flex flex-col items-center">
+                <div className="overflow-hidden rounded-lg shadow-md transition-shadow duration-500 group-hover:shadow-2xl">
+                  <Image
+                    src={logo.image}
+                    alt={logo.name}
+                    width={250}
+                    height={320}
+                    sizes="(min-width: 768px) 250px, 45vw"
+                    className="h-56 w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-110 md:h-80"
+                  />
+                </div>
+                <figcaption className="mt-4 text-sm font-light text-gray">{logo.name}</figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -269,26 +277,61 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* Instagram Section */}
+      {/* Instagram Section — styled like her profile; every tile opens it */}
       <section className="py-20 bg-white">
-        <div className="mx-auto max-w-[1200px] px-6 text-center">
-          <h2 className="text-3xl font-normal text-dark mb-4">
+        <div className="mx-auto max-w-[1000px] px-6">
+          <h2 className="mb-10 text-center text-3xl font-normal text-dark">
             Follow my journey on Instagram
           </h2>
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener"
-            className="inline-block mb-12 bg-dark px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-dark-2"
-          >
-            Follow me
-          </a>
-          <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
-            {instagramImages.map((img, i) => (
-              <a key={i} href={INSTAGRAM_URL} target="_blank" rel="noopener" className="relative block aspect-square overflow-hidden rounded-lg" aria-label="Beth on Instagram">
-                <Image src={img} alt="A plate from Beth's kitchen" fill sizes="(min-width: 768px) 20vw, 33vw" className="object-cover transition-transform hover:scale-110" />
+
+          <div className="overflow-hidden rounded-2xl border border-light-2 shadow-sm">
+            {/* Profile header */}
+            <div className="flex flex-col items-center gap-5 border-b border-light-2 px-6 py-6 sm:flex-row sm:gap-6">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="shrink-0 rounded-full bg-[conic-gradient(from_210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)] p-[3px]" aria-label="Beth on Instagram">
+                <span className="block rounded-full bg-white p-[3px]">
+                  <span className="relative block h-20 w-20 overflow-hidden rounded-full bg-white">
+                    <Image src="/images/about/beth-chef-coat.png" alt="Beth McCarthy" fill sizes="80px" className="object-cover object-top" />
+                  </span>
+                </span>
               </a>
-            ))}
+              <div className="flex-1 text-center sm:text-left">
+                <div className="flex flex-col items-center gap-3 sm:flex-row">
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="text-lg font-semibold text-dark hover:underline">
+                    joyfulwellnesswithbeth
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#0095f6] px-5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#1877f2]"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                    Follow
+                  </a>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-dark">Beth McCarthy · Joyful Wellness</p>
+                <p className="text-sm font-light text-gray">Certified Natural Chef · Personal chef in Southwest Florida</p>
+              </div>
+            </div>
+
+            {/* Post grid */}
+            <div className="grid grid-cols-3 gap-0.5 bg-light-2 md:grid-cols-5">
+              {instagramImages.map((img, i) => (
+                <a
+                  key={i}
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className={`group relative block aspect-square overflow-hidden bg-white${i >= 3 ? " hidden md:block" : ""}`}
+                  aria-label="See Beth's posts on Instagram"
+                >
+                  <Image src={img} alt="A plate from Beth's kitchen" fill sizes="(min-width: 768px) 200px, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 text-white opacity-0 transition-all duration-300 group-hover:bg-black/35 group-hover:opacity-100">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
