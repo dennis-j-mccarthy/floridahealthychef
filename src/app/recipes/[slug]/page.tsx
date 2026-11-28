@@ -44,7 +44,7 @@ export default async function RecipePage({
   return (
     <>
       {/* Hero */}
-      <section className="bg-light pt-[200px] md:pt-[264px] pb-12">
+      <section className="bg-light pt-[168px] md:pt-[216px] pb-12">
         <div className="mx-auto max-w-[1200px] px-6 text-center">
           <Link
             href={`/recipes-categories/${recipe.categorySlug}`}

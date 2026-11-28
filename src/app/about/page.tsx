@@ -122,7 +122,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero heading */}
-      <section className="bg-white pt-[200px] md:pt-[264px]">
+      <section className="bg-white pt-[168px] md:pt-[216px]">
         <div className="mx-auto max-w-[1270px] px-6 pt-10 pb-5 text-center">
           <h1 className="text-[38px] leading-[1.1] md:text-[60px]">
             <span className="block font-[family-name:var(--font-josefin-sans)] text-base font-light uppercase leading-[2] tracking-wide text-dark md:text-2xl">

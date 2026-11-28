@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import VideoThumb from "@/components/VideoThumb";
 
 export default function ParallaxHero() {
   const [visible, setVisible] = useState(false);
@@ -26,14 +27,14 @@ export default function ParallaxHero() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-white overflow-hidden pt-[200px] md:pt-[264px]" style={{ paddingBottom: "80px" }}>
+    <section ref={sectionRef} className="relative bg-white overflow-hidden pt-[168px] md:pt-[216px]" style={{ paddingBottom: "80px" }}>
       {/* Watercolor wash, top right (carried over from the Webflow site) */}
       <Image
         src="/images/florals/splash.png"
         alt=""
         width={400}
         height={296}
-        className="pointer-events-none absolute top-[150px] md:top-[210px] right-0 w-[400px] max-w-[60vw] h-auto"
+        className="pointer-events-none absolute top-[120px] md:top-[170px] right-0 w-[400px] max-w-[60vw] h-auto"
       />
       <div className="relative mx-auto max-w-[1200px] px-6">
         <div className="grid lg:grid-cols-[1fr_1.5fr] gap-12 items-start">
@@ -59,6 +60,7 @@ export default function ParallaxHero() {
             <p className="mt-2 text-xs font-medium tracking-[0.15em] uppercase text-olive">
               — Hippocrates, the father of medicine
             </p>
+            <VideoThumb />
           </div>
 
           {/* Right: Two-column staggered image grid */}

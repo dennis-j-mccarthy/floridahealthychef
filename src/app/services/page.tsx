@@ -49,7 +49,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero — script "Services" on pale sage band with floral art */}
-      <div className="bg-white pt-[200px] md:pt-[264px]">
+      <div className="bg-white pt-[168px] md:pt-[216px]">
         <div className="relative flex h-[400px] w-full flex-col items-start justify-center overflow-hidden bg-sage/8 pl-[5%]">
           <Image
             src="/images/florals/bouquet-pink.png"

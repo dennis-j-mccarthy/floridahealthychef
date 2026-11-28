@@ -45,15 +45,15 @@ export default function Header() {
   return (
     <header className={`fixed top-0 z-50 w-full bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
       <div className={`mx-auto flex max-w-[1200px] items-center justify-between px-6 transition-[padding] duration-300 ${scrolled ? "py-2" : "py-3"}`}>
-        {/* Logo: 128px (phone) / 192px (desktop) at the top, 64 / 80px once scrolled; a light sweep shimmers across it */}
+        {/* Logo: 96px (phone) / 144px (desktop) at the top, 64 / 80px once scrolled; a light sweep shimmers across it */}
         <Link href="/" className="logo-shimmer">
           <Image
             src="/images/logo.png"
             alt="JWB - Joyful Wellness with Beth"
             width={384}
             height={266}
-            sizes="(min-width: 768px) 280px, 190px"
-            className={`block w-auto transition-[height] duration-300 ease-out ${scrolled ? "h-16 md:h-20" : "h-32 md:h-48"}`}
+            sizes="(min-width: 768px) 210px, 140px"
+            className={`block w-auto transition-[height] duration-300 ease-out ${scrolled ? "h-16 md:h-20" : "h-24 md:h-36"}`}
             priority
           />
         </Link>

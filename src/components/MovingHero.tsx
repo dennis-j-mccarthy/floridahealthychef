@@ -30,7 +30,7 @@ export default function MovingHero() {
 
   return (
     <section
-      className="relative mt-[152px] md:mt-[216px] h-[650px] overflow-hidden bg-dark"
+      className="relative mt-[120px] md:mt-[168px] h-[650px] overflow-hidden bg-dark"
       aria-roledescription="carousel"
       aria-label="Beth's food and kitchen"
     >

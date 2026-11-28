@@ -32,7 +32,7 @@ export default async function ProductPage({ params }: Props) {
   }
 
   return (
-    <section className="bg-white pt-[200px] md:pt-[264px] pb-24">
+    <section className="bg-white pt-[168px] md:pt-[216px] pb-24">
       <div className="mx-auto max-w-[1200px] px-6">
         <Link
           href="/store"

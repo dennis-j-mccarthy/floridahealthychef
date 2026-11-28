@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-blush/20 via-light to-primary/10 pt-[200px] md:pt-[264px] pb-20">
+      <section className="bg-gradient-to-br from-blush/20 via-light to-primary/10 pt-[168px] md:pt-[216px] pb-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-[family-name:var(--font-great-vibes)] text-xl text-olive">
             Get In Touch
