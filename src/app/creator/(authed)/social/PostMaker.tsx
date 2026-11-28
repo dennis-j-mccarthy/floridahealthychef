@@ -231,6 +231,11 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
           {/* ③ Pillar → tiles */}
           <section className={`ui-step pm__step${done.pillar ? " is-done" : ""}`}>
             <header className="ui-step__title"><span>③</span> What it&rsquo;s about {done.pillar && <i className="cr-done">✓</i>}</header>
+            <label className="pm__count-slider pm__count-slider--row" title="How many posts to design at once">
+              <span>How many posts to create</span>
+              <input type="range" min={1} max={TILES_MAX} step={1} value={count} disabled={busy === "captions"} onChange={(e) => setCount(Number(e.target.value))} aria-label="How many posts to create" />
+              <b>{count}</b>
+            </label>
             <div className="pm__pillars" role="radiogroup" aria-label="Pillar">
               {pillars.map((p) => (
                 <button key={p.id} type="button" role="radio" aria-checked={pillarId === p.id} className={`pm__pillar${pillarId === p.id ? " is-on" : ""}`} onClick={() => { setPillarId(p.id); setMessageId(""); }}>
@@ -257,11 +262,6 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
               <div className="pm__tiles">
                 <div className="pm__tiles-head">
                   <b>{busy === "captions" ? `Designing ${count} post${count === 1 ? "" : "s"}…` : tiles.length ? `${tiles.length} post${tiles.length === 1 ? "" : "s"} · ${pillar?.name ?? ""}` : "Nothing written yet"}</b>
-                  <label className="pm__count-slider" title="How many posts to design at once">
-                    <span>How many</span>
-                    <input type="range" min={1} max={TILES_MAX} step={1} value={count} disabled={!!busy} onChange={(e) => setCount(Number(e.target.value))} aria-label="How many posts to design" />
-                    <b>{count}</b>
-                  </label>
                   <button type="button" className="btn btn--ghost ui-btn-xs" disabled={!config.ai || !!busy} onClick={() => void writeCaptions("more")}>{busy === "captions" ? "…" : `Write ${count} ${tiles.length ? "more" : count === 1 ? "post" : "posts"}`}</button>
                 </div>
                 {!config.ai && <div className="ui-hint">AI is not configured, so write the words on the post itself, right.</div>}
