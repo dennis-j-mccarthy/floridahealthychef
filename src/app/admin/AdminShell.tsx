@@ -75,7 +75,7 @@ function buildNav(counts: NavCounts): Group[] {
 const STAYS_IN_META: Array<[string, string]> = [
   ["Page inbox", "https://business.facebook.com/latest/inbox/all"],
   ["Ads Manager", "https://adsmanager.facebook.com/adsmanager/manage/campaigns"],
-  ["Instagram", "https://www.instagram.com/"],
+  ["Instagram", "https://www.instagram.com/joyfulwellnesswithbeth/"],
 ];
 
 const Chev = () => (

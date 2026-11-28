@@ -87,12 +87,15 @@ const featuredRecipes = [
   },
 ];
 
+const INSTAGRAM_URL = "https://www.instagram.com/joyfulwellnesswithbeth/";
+
+// Beth's own plates (the Webflow template's stock photos used to sit here).
 const instagramImages = [
-  "/images/instagram/1.jpg",
-  "/images/instagram/2.jpg",
-  "/images/instagram/3.jpg",
-  "/images/instagram/4.jpg",
-  "/images/instagram/5.jpg",
+  "/images/gallery/img40.jpeg",
+  "/images/gallery/img28.jpeg",
+  "/images/gallery/img27.jpeg",
+  "/images/gallery/img39.jpeg",
+  "/images/gallery/img55.jpeg",
 ];
 
 const mediaLogos = [
@@ -273,16 +276,18 @@ export default function HomeSections() {
             Follow my journey on Instagram
           </h2>
           <a
-            href="#"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener"
             className="inline-block mb-12 bg-dark px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-dark-2"
           >
             Follow me
           </a>
           <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
             {instagramImages.map((img, i) => (
-              <div key={i} className="relative aspect-square overflow-hidden rounded-lg">
-                <Image src={img} alt={`Instagram post ${i + 1}`} fill className="object-cover transition-transform hover:scale-110" />
-              </div>
+              <a key={i} href={INSTAGRAM_URL} target="_blank" rel="noopener" className="relative block aspect-square overflow-hidden rounded-lg" aria-label="Beth on Instagram">
+                <Image src={img} alt="A plate from Beth's kitchen" fill sizes="(min-width: 768px) 20vw, 33vw" className="object-cover transition-transform hover:scale-110" />
+              </a>
             ))}
           </div>
         </div>
