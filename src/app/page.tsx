@@ -4,7 +4,9 @@ import HomeSections from "@/components/HomeSections";
 import { DEFAULT_DESCRIPTION, businessSchema, jsonLd, pageMetadata, personSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Beautiful Foods by Beth | Southwest Florida's Healthiest Personal Chef",
+  // Kept word for word from the Webflow site's homepage title, so the move to
+  // this site does not change what Google sees for her strongest page.
+  title: "Healthy Personal Chef, Southwest Florida (SWFL) | Beth McCarthy | Healthy Foods, Organic Ingredients | Naples, Bonita, Estero, Fort Myers, Punta Gorda",
   absoluteTitle: true,
   description: DEFAULT_DESCRIPTION,
   path: "/",
