@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 
-// NOTE: the live site's fifth archive card is February (no March issue exists
-// on Mailchimp), but we only have March artwork locally — so the March card is
-// kept unlinked until February artwork is available.
+// Beth's five most recent newsletters, newest first (from her Mailchimp
+// archive, us2.campaign-archive.com/home/?u=2af52faba62828ee49f280ed7&id=232c31159f).
+// Each card image is the top of that issue. Spring 2026 is left out: its
+// pictures are hosted on an ImageKit account that now answers 403.
 const newsletters: {
   title: string;
   month: string;
@@ -12,30 +13,35 @@ const newsletters: {
   href?: string;
 }[] = [
   {
-    title: "LIGHTNESS OF BEING AND SPARKLERS!",
-    month: "July",
-    image: "/images/newsletters/jul.png",
-    href: "https://mailchi.mp/970837a31378/joyful-wellness-with-beth-july-newsletter",
+    title: "SLOWING DOWN, GRATITUDE AND COZY HOME COOKING",
+    month: "November",
+    image: "/images/newsletters/nov-2026.jpg",
+    href: "https://mailchi.mp/27e921fb1bdf/joyful-wellness-with-beth-fall-newsletter-9308759",
   },
   {
-    title: "SPLENDOR, RELAXATION AND LIGHT",
-    month: "June",
-    image: "/images/newsletters/jun.png",
-    href: "https://mailchi.mp/95f227084933/joyful-wellness-with-beth-june-newsletter",
+    title: "REFLECTING ON SUMMER AND FESTIVE NEW BEGINNINGS",
+    month: "Fall",
+    image: "/images/newsletters/fall-2026.jpg",
+    href: "https://mailchi.mp/042f4cbaee04/joyful-wellness-with-beth-fall-newsletter-9307511",
   },
   {
-    title: "THE MONTH TO BLOOM!",
-    month: "May",
-    image: "/images/newsletters/may.png",
-    href: "https://mailchi.mp/31d7de079c70/joyful-wellness-with-beth-may-newsletter",
+    title: "LIGHT, LOVE, BEAUTY AND THE JOY OF SAVORING LIFE",
+    month: "Summer",
+    image: "/images/newsletters/summer-2026.jpg",
+    href: "https://us2.campaign-archive.com/?u=2af52faba62828ee49f280ed7&id=24ff2555d9",
   },
   {
-    title: "BURSTING WITH POSSIBILITY",
-    month: "April",
-    image: "/images/newsletters/apr.png",
-    href: "https://mailchi.mp/d94c6fb49324/joyful-wellness-with-beth-april-newsletter",
+    title: "LOVE AS A VERB AND YOUR BEAUTIFUL BEATING HEART",
+    month: "February",
+    image: "/images/newsletters/feb-2026.jpg",
+    href: "https://us2.campaign-archive.com/?u=2af52faba62828ee49f280ed7&id=eb53d4db95",
   },
-  { title: "RENEWAL & GROWTH", month: "March", image: "/images/newsletters/mar.png" },
+  {
+    title: "NEW BEGINNINGS, NEW HABITS AND A NEW YOU",
+    month: "January",
+    image: "/images/newsletters/jan-2026.jpg",
+    href: "https://us2.campaign-archive.com/?u=2af52faba62828ee49f280ed7&id=8f3a4e8391",
+  },
 ];
 
 const featuredRecipes = [

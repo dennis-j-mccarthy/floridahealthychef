@@ -9,7 +9,7 @@ import { adapters } from "@/studio.adapters";
 import { studio } from "@/studio.config";
 
 /*
-  POST /api/creator/social/concepts — the Post maker's five concept tiles.
+  POST /api/creator/social/concepts — the Post maker's concept tiles (1–10, default 5).
   Body: { pillarId, platform, messageId?, imageSrc?, musingId?, topic?, count? }
   Returns: { posts: DesignedPost[] }
 
@@ -20,7 +20,7 @@ import { studio } from "@/studio.config";
   at it, and at least one concept is a photo-hero built on it.
 */
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 300; // ten concepts can take a couple of minutes
 
 const SCHEMA = {
   type: "object",
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
   if (!ctx.pillar) return NextResponse.json({ error: "Choose a pillar first (step 3)." }, { status: 400 });
   const platform: SocialPlatform = isSocialPlatform(body.platform) ? body.platform : "facebook";
   const topic = String(body.topic ?? "").trim().slice(0, 600);
-  const COUNT = Math.min(6, Math.max(3, Number(body.count) || 5));
+  const COUNT = Math.min(10, Math.max(1, Math.round(Number(body.count)) || 5));
 
   let image: string | null = null;
   let imageUrl: string | undefined;
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
         includePillars: true,
         extra: `${DIRECTOR}\n\nPLATFORM:\n${PLATFORM_BRIEF[platform]}`,
       }),
-      user: `Create exactly ${COUNT} designed post concepts for the "${ctx.pillar.name}" pillar${ctx.message ? ` carrying the core message "${ctx.message.text}"` : ""}. Five different angles, five different archetypes where it makes sense, mixed tones.
+      user: `Create exactly ${COUNT} designed post concepts for the "${ctx.pillar.name}" pillar${ctx.message ? ` carrying the core message "${ctx.message.text}"` : ""}. Each a different angle, a mix of archetypes where it makes sense, mixed tones.
 ${imageUrl ? `\nTHE PICTURE (attached) will be on the post${image ? `: ${image}` : ""}. Look at it. Make at least one concept "photo-hero" whose statement belongs to what is in the frame.` : "\nNo picture is chosen yet, so no photo-hero; the graphic carries the post."}${
         musing ? `\n\nPROMOTE THIS POST FROM THE ${studio.brand.blog.label.toUpperCase()}:\nTITLE: ${musing.title}\nEXCERPT: ${musing.excerpt}\nLINK: ${musing.link}` : ""
       }${topic ? `\n\nWHAT THIS POST IS ABOUT: ${topic}` : ""}
@@ -116,7 +116,7 @@ ${imageUrl ? `\nTHE PICTURE (attached) will be on the post${image ? `: ${image}`
 Return the posts array.`,
       schema: SCHEMA,
       imageUrl,
-      maxTokens: 6000,
+      maxTokens: Math.max(6000, COUNT * 1400),
       effort: "medium",
     });
     const limit = CAPTION_LIMITS[platform];

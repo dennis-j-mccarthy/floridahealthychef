@@ -1861,6 +1861,11 @@
 .tl .pm__tile textarea { field-sizing: content; max-height: 280px; overflow: auto; }
 .tl .pm__msg:focus { background: #f7f8fa; }
 .tl .pm__count { margin: 0; font-family: var(--tl-mono); font-size: 10.5px; }
+.tl .pm__count-slider { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; color: var(--muted); }
+.tl .pm__count-slider input[type="range"] { width: 120px; accent-color: var(--accent, #939d3c); }
+.tl .pm__count-slider b { min-width: 1.6em; text-align: center; font-size: 13.5px; color: var(--ink); }
+.tl .pm__assist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 14px; }
+.tl .pm__assist-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
 .tl .pm__send { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .tl .pm__when { display: flex; gap: 8px; align-items: center; }
 .tl .pm__when .ui-input { flex: 1; min-width: 0; }

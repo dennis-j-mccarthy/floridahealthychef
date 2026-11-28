@@ -37,7 +37,8 @@ interface Props {
   config: { connected: boolean; page: string | null; pageId: string | null; ai: boolean };
 }
 
-const TILES = 5;
+const TILES_DEFAULT = 5;
+const TILES_MAX = 10;
 
 const toLocalInput = (iso: string) => {
   const d = new Date(iso);
@@ -58,6 +59,7 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
   const [topic, setTopic] = useState("");
   const [musingId, setMusingId] = useState("");
   const [tiles, setTiles] = useState<DesignedPost[]>([]);
+  const [count, setCount] = useState(TILES_DEFAULT); // how many posts to design per run (slider, 1–10)
   const [graphic, setGraphic] = useState<string>(""); // site-relative og path when a concept is on the post
   const [used, setUsed] = useState<number | null>(null);
   const [caption, setCaption] = useState("");
@@ -106,7 +108,7 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
     try {
       const r = await api<{ posts: DesignedPost[] }>("/api/creator/social/concepts", {
         method: "POST",
-        json: { pillarId, messageId: messageId || undefined, platform, imageSrc: selected?.src, musingId: musingId || undefined, topic, count: TILES },
+        json: { pillarId, messageId: messageId || undefined, platform, imageSrc: selected?.src, musingId: musingId || undefined, topic, count },
       });
       setTiles(r.posts);
       setUsed(null);
@@ -118,7 +120,27 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
     }
     // caption is read once at call time on purpose: an auto write must not re-run when the caption changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pillarId, messageId, platform, selected?.src, musingId, topic, config.ai]);
+  }, [pillarId, messageId, platform, selected?.src, musingId, topic, count, config.ai]);
+
+  // AI help on the caption box: write it from the picture + pillar, or rework what is there.
+  const [undoCaption, setUndoCaption] = useState<string | null>(null);
+  async function assist(mode: "write" | "polish" | "shorter" | "warmer") {
+    setBusy("assist");
+    setNotice(null);
+    try {
+      const r = await api<{ caption: string }>("/api/creator/social/assist", {
+        method: "POST",
+        json: { mode, caption, platform, pillarId: pillarId || undefined, imageSrc: selected?.src, topic },
+      });
+      setUndoCaption(caption);
+      setCaption(r.caption);
+      setUsed(null);
+    } catch (e) {
+      setNotice({ kind: "err", text: errText(e) });
+    } finally {
+      setBusy(null);
+    }
+  }
 
   const lastAuto = useRef("");
   useEffect(() => {
@@ -228,18 +250,23 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
               <input className="ui-input" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="first light on the Bells, late September" />
               <label className="ui-label">Promote a {BLOG_ONE} (id)</label>
               <input className="ui-input" placeholder="m07" value={musingId} onChange={(e) => setMusingId(e.target.value.trim())} />
-              <div className="ui-hint">Changes here apply the next time you press Write 5 more.</div>
+              <div className="ui-hint">Changes here apply the next time you press Write more.</div>
             </details>
 
             {pillarId && (
               <div className="pm__tiles">
                 <div className="pm__tiles-head">
-                  <b>{busy === "captions" ? "Working five angles…" : tiles.length ? `Five angles · ${pillar?.name ?? ""}` : "Nothing written yet"}</b>
-                  <button type="button" className="btn btn--ghost ui-btn-xs" disabled={!config.ai || !!busy} onClick={() => void writeCaptions("more")}>{busy === "captions" ? "…" : "Five more angles"}</button>
+                  <b>{busy === "captions" ? `Designing ${count} post${count === 1 ? "" : "s"}…` : tiles.length ? `${tiles.length} post${tiles.length === 1 ? "" : "s"} · ${pillar?.name ?? ""}` : "Nothing written yet"}</b>
+                  <label className="pm__count-slider" title="How many posts to design at once">
+                    <span>How many</span>
+                    <input type="range" min={1} max={TILES_MAX} step={1} value={count} disabled={!!busy} onChange={(e) => setCount(Number(e.target.value))} aria-label="How many posts to design" />
+                    <b>{count}</b>
+                  </label>
+                  <button type="button" className="btn btn--ghost ui-btn-xs" disabled={!config.ai || !!busy} onClick={() => void writeCaptions("more")}>{busy === "captions" ? "…" : `Write ${count} ${tiles.length ? "more" : count === 1 ? "post" : "posts"}`}</button>
                 </div>
                 {!config.ai && <div className="ui-hint">AI is not configured, so write the words on the post itself, right.</div>}
                 {busy === "captions" && !tiles.length && (
-                  <div className="pm__tilegrid" aria-hidden>{Array.from({ length: TILES }).map((_, i) => <div key={i} className="pm__tile is-ghost" />)}</div>
+                  <div className="pm__tilegrid" aria-hidden>{Array.from({ length: count }).map((_, i) => <div key={i} className="pm__tile is-ghost" />)}</div>
                 )}
                 {tiles.length > 0 && (
                   <div className="pm__tilegrid pm__tilegrid--designed">
@@ -302,6 +329,22 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
             {graphic && <> · designed graphic <button type="button" className="ui-linkbtn" onClick={() => setGraphic("")}>Plain photo instead</button></>}
             {!graphic && used != null && tiles[used] && <> · <button type="button" className="ui-linkbtn" onClick={() => setGraphic(tilePath(tiles[used]))}>Put the graphic back</button></>}
           </div>
+
+          {config.ai && (
+            <div className="pm__assist" role="group" aria-label="AI help with the caption">
+              <span className="pm__assist-label">✦ AI</span>
+              {!caption.trim() ? (
+                <button type="button" className="btn btn--gold ui-btn-xs" disabled={!!busy} onClick={() => void assist("write")}>{busy === "assist" ? "Writing…" : "Write it for me"}</button>
+              ) : (
+                <>
+                  <button type="button" className="btn ui-btn-xs" disabled={!!busy} onClick={() => void assist("polish")}>{busy === "assist" ? "Working…" : "Polish"}</button>
+                  <button type="button" className="btn ui-btn-xs" disabled={!!busy} onClick={() => void assist("shorter")}>Shorter</button>
+                  <button type="button" className="btn ui-btn-xs" disabled={!!busy} onClick={() => void assist("warmer")}>Warmer</button>
+                  {undoCaption != null && <button type="button" className="ui-linkbtn" disabled={!!busy} onClick={() => { setCaption(undoCaption); setUndoCaption(null); }}>Undo</button>}
+                </>
+              )}
+            </div>
+          )}
 
           <div className="pm__send">
             <label className="ui-label">When</label>
