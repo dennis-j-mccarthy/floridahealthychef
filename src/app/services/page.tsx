@@ -397,7 +397,7 @@ export default function ServicesPage() {
               Speaking Events: Community Education &amp; Tasting
             </h2>
             <a
-              href="https://cdn.prod.website-files.com/6471447e6f065a8bf120a4f9/64d9456eada7fb402ea5c0a1_spk-taste.pdf"
+              href="/docs/spk-taste.pdf"
               target="_blank"
               rel="noopener"
               className="mt-4 flex w-full flex-col items-center no-underline md:float-right md:ml-6 md:w-1/2"

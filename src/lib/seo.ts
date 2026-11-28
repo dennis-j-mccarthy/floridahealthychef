@@ -9,9 +9,11 @@ import type { Metadata } from "next";
   floridahealthychef.vercel.app. Canonicals, the sitemap and structured data
   use the real domain so nothing ever tells Google the vercel.app copy is the
   original. Until the domain is moved to Vercel, those URLs resolve to the
-  Webflow pages. Change SITE_URL here if the canonical host becomes www.
+  Webflow pages. The canonical host is www (2026-11-28): the Webflow site
+  served www and redirected the bare domain to it, so keeping www means the
+  move changes nothing Google has indexed. Vercel redirects the bare domain.
 */
-export const SITE_URL = "https://floridahealthychef.com";
+export const SITE_URL = "https://www.floridahealthychef.com";
 
 export const SITE_NAME = "Beautiful Foods by Beth";
 export const SITE_SHORT = "Florida Healthy Chef";

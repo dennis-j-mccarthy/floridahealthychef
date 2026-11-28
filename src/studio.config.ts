@@ -9,7 +9,7 @@ import { BRAND_ESSENCE, DEFAULT_PILLARS } from "@/lib/pillars";
   creator-studio repo) reads everything from here.
 */
 
-const url = "https://floridahealthychef.com";
+const url = "https://www.floridahealthychef.com";
 
 export const studio: StudioConfig = {
   site: {

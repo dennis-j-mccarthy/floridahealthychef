@@ -163,9 +163,9 @@ export const ORGANIC_MANUAL: { group: string; items: { id: string; text: string 
     items: [
       { id: "domain-moved", text: "floridahealthychef.com moved from Webflow to this site on Vercel, with the old Webflow page addresses redirected to their new ones." },
       { id: "gsc-verified", text: "floridahealthychef.com verified in Google Search Console (Domain property, a DNS record wherever the domain is registered)." },
-      { id: "gsc-sitemap", text: "Sitemap submitted in Search Console → Sitemaps: https://floridahealthychef.com/sitemap.xml" },
+      { id: "gsc-sitemap", text: "Sitemap submitted in Search Console → Sitemaps: https://www.floridahealthychef.com/sitemap.xml" },
       { id: "rich-results", text: "Home page, one blog article and one landing page run through the Rich Results Test with no errors." },
-      { id: "gbp", text: "Google Business Profile set up as a service-area business (no public address), website field set to https://floridahealthychef.com" },
+      { id: "gbp", text: "Google Business Profile set up as a service-area business (no public address), website field set to https://www.floridahealthychef.com" },
       { id: "same-details", text: "Business name and service area written the same way everywhere: Beautiful Foods by Beth, serving Naples, Bonita Springs, Estero, Fort Myers and Punta Gorda." },
       { id: "internal-links", text: "Each blog article links to the matching service or landing page, and each landing page links to related articles." },
     ],
