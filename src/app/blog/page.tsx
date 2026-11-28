@@ -56,8 +56,8 @@ export default async function BlogPage() {
             Never Miss a Post
           </h3>
           <p className="mt-4 text-sm font-light text-gray">
-            Join 10,000+ people who receive Beth&apos;s monthly wellness newsletter
-            with exclusive recipes and health tips.
+            Beth&apos;s newsletter: seasonal recipes and wellness notes, about
+            once a month.
           </p>
           <div className="mt-8">
             <NewsletterForm

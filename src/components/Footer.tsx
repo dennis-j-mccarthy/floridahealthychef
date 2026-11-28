@@ -37,7 +37,7 @@ export default function Footer() {
                 ✓
               </span>
               <p className="text-[17px] font-light text-dark">
-                Join the 10,000+ persons that choose healthy food
+                Seasonal recipes and wellness notes from Beth, about once a month
               </p>
             </div>
           </div>
