@@ -35,8 +35,9 @@ minutes to 48 hours; during that window some visitors still get Webflow.
 
 ## Check after the switch (5–60 minutes)
 ```
-dig +short A floridahealthychef.com          # 76.76.21.21
-dig +short A www.floridahealthychef.com      # 76.76.21.21
+dig +short NS floridahealthychef.com         # ns1/ns2.vercel-dns.com
+dig +short A floridahealthychef.com          # Vercel IPs (216.150.x.x)
+dig +short A www.floridahealthychef.com      # Vercel IPs (216.150.x.x)
 curl -sI https://floridahealthychef.com      # 308 → https://www.floridahealthychef.com/
 curl -sI https://www.floridahealthychef.com  # 200, server: Vercel
 curl -sI https://www.floridahealthychef.com/blog-articles/whats-a-personal-chef  # 308 → /blog/…
@@ -46,8 +47,8 @@ Then: send one test through /contact, open /admin, open /creator.
 
 ## Search Console (same day)
 1. Add a Domain property `floridahealthychef.com` (Beth's Google account).
-2. Google shows a TXT record `google-site-verification=…` → add it at
-   HostGator (`@`, TXT). Verify.
+2. Google shows a TXT record `google-site-verification=…` → add it in
+   Vercel → Domains → floridahealthychef.com → DNS Records (`@`, TXT). Verify.
 3. Sitemaps → submit `https://www.floridahealthychef.com/sitemap.xml`.
 4. Optional: set `GSC_*` env vars on Vercel so /creator/search reads it.
 
