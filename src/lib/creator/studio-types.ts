@@ -22,6 +22,8 @@ export interface SiteFacts {
   owner: string;
   /** "Robert Castellino" — for roles like "You write <ownerFull>'s posts" */
   ownerFull: string;
+  /** IANA time zone for the week, the plan and timestamps, e.g. "America/New_York"; default "America/Denver" */
+  timeZone?: string;
   /** Third-person pronouns for the owner, e.g. ["he", "his"] or ["she", "her"] */
   pronouns: [string, string];
   url: string;
@@ -124,6 +126,8 @@ export interface StudioConfig {
   offer: OfferFacts;
   brand: BrandFacts;
   meta: MetaFacts;
+  /** Site-specific example text and prompt wording (see lib/creator/copy.ts for the keys and neutral defaults) */
+  copy?: Partial<import("./copy").StudioCopy>;
   /** Subtitle of Search → Keywords (Castellino: "the phrases to own · gifts first"); default "the phrases to own" */
   searchKeywordsSub?: string;
   seo: SeoFacts;

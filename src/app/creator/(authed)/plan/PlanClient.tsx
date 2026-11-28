@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { WEEKDAYS, type Autonomy, type PlanSettings, type Weekday } from "@/lib/creator/plan-types";
 import { BLOG_ONE } from "@/lib/creator/blog-words";
+import { TZ } from "@/lib/creator/plan-types";
 
 /*
   Tool 9 · Plan. Dials on the left, autonomy ladder + "next plan" on the right.
@@ -121,7 +122,7 @@ export default function PlanClient({ initial, nextPlan }: { initial: PlanSetting
           <h4 className="pl-h">This week&rsquo;s plan</h4>
           {nextPlan ? (
             <>
-              <p className="pl-exp">Built for the week of {new Date(nextPlan.weekStart).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Denver" })}{nextPlan.emailedAt ? ` · emailed ${new Date(nextPlan.emailedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Denver" })}` : " · not emailed yet"}.</p>
+              <p className="pl-exp">Built for the week of {new Date(nextPlan.weekStart).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: TZ })}{nextPlan.emailedAt ? ` · emailed ${new Date(nextPlan.emailedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: TZ })}` : " · not emailed yet"}.</p>
               <ul className="pl-lines">{nextPlan.lines.map((l) => <li key={l}>{l}</li>)}</ul>
             </>
           ) : (
@@ -133,7 +134,7 @@ export default function PlanClient({ initial, nextPlan }: { initial: PlanSetting
           </div>
           {run && (
             <p className="pl-hint">
-              {run.items} item{run.items === 1 ? "" : "s"} for the week of {new Date(run.weekStart).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Denver" })}.{" "}
+              {run.items} item{run.items === 1 ? "" : "s"} for the week of {new Date(run.weekStart).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: TZ })}.{" "}
               {run.emailed ? `Emailed to ${run.to}.` : `Not emailed${run.reason ? ` (${run.reason})` : ""}.`} <a href="/creator">See it on This week →</a>
             </p>
           )}

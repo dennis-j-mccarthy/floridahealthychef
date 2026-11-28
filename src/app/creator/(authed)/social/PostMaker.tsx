@@ -12,6 +12,7 @@ import { pillarTagClsFor, type CoreMessage, type Pillar } from "@/lib/creator/pi
 import { CAPTION_LIMITS, PLATFORM_LABELS, PUBLISHES, SOCIAL_PLATFORMS, isSocialPlatform, type SocialPlatform } from "@/lib/creator/social";
 import { studio } from "@/studio.config";
 import { BLOG_ONE } from "@/lib/creator/blog-words";
+import { COPY } from "@/lib/creator/copy";
 
 /*
   Post maker. Three steps down the left, the live post on the right.
@@ -252,7 +253,7 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
                 {pillarMessages.map((m) => <option key={m.id} value={m.id}>{m.text}</option>)}
               </select>
               <label className="ui-label">What this post is about</label>
-              <input className="ui-input" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="first light on the Bells, late September" />
+              <input className="ui-input" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder={COPY.postTopic} />
               <label className="ui-label">Promote a {BLOG_ONE} (id)</label>
               <input className="ui-input" placeholder="m07" value={musingId} onChange={(e) => setMusingId(e.target.value.trim())} />
               <div className="ui-hint">Changes here apply the next time you press Write more.</div>
