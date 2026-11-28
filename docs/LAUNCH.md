@@ -18,16 +18,20 @@ DNS edits at HostGator.
 - The domain has no MX records (Beth's email is @mac.com): the switch cannot
   affect email.
 
-## The switch (HostGator → DNS zone for floridahealthychef.com)
-Nameservers stay ns1–ns4.launchpad.com. Change only these:
+## The switch — DONE 2026-11-28 (nameservers → Vercel)
+The live DNS was on HostGator's legacy zone behind ns1–ns4.launchpad.com
+(registrar Launchpad.com/eNom; zone serial 2023072305). HostGator's new
+"Manage Advanced DNS Records" screen edits a *different*, unused zone (it
+shows "Your domain uses third-party nameservers"), so editing records there
+does nothing. Instead the domain's nameservers were changed in HostGator →
+Domains → floridahealthychef.com → Nameservers → CHANGE NAMESERVERS to:
 
-| Host | Type | Now (Webflow) — keep for rollback | Set to (Vercel) |
-|---|---|---|---|
-| `@` (floridahealthychef.com) | A | `75.2.70.75` and `99.83.190.102` | one A record: `76.76.21.21` (delete both old A records) |
-| `www` | CNAME | `proxy-ssl.webflow.com` | delete the CNAME, add A `76.76.21.21` |
-| `@` | TXT | `proxy-ssl.webflow.com` | leave or delete (harmless) |
+- `ns1.vercel-dns.com`
+- `ns2.vercel-dns.com`
 
-Set TTL as low as HostGator allows (e.g. 300) on the new records.
+Vercel DNS now answers for the domain (A records for @ and www, no MX —
+same as before; the domain had no email). Registry + resolver caches take
+minutes to 48 hours; during that window some visitors still get Webflow.
 
 ## Check after the switch (5–60 minutes)
 ```
@@ -47,9 +51,15 @@ Then: send one test through /contact, open /admin, open /creator.
 3. Sitemaps → submit `https://www.floridahealthychef.com/sitemap.xml`.
 4. Optional: set `GSC_*` env vars on Vercel so /creator/search reads it.
 
-## Rollback (one minute)
-Put back the two Webflow A records on `@` and the `www` CNAME to
-`proxy-ssl.webflow.com`. Keep the Webflow plan active for two weeks after launch.
+## Rollback (one step)
+HostGator → floridahealthychef.com → Nameservers → CHANGE NAMESERVERS → set
+back to `ns1.launchpad.com`, `ns2.launchpad.com`, `ns3.launchpad.com`,
+`ns4.launchpad.com`. That zone was not touched and still holds the Webflow
+records (A @ 75.2.70.75 + 99.83.190.102, CNAME www → proxy-ssl.webflow.com,
+TXT proxy-ssl.webflow.com). Keep the Webflow plan active for two weeks.
+
+New DNS records (e.g. Google Search Console TXT) now go in Vercel →
+Domains → floridahealthychef.com, not HostGator.
 
 ## Still open
 - Newsletter signups save to the site database only; connecting them to
