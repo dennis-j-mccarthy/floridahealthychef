@@ -193,12 +193,13 @@ export default function Header() {
           >
             Contact
           </Link>
-          <Link
-            href={foodsHref}
+          {/* The alt nav already has a "Beautiful foods" link, so no second button there. */}
+          {!altFoods && <Link
+            href="/recipes"
             className="rounded-lg bg-olive px-5 py-2.5 text-sm font-normal text-white transition-colors hover:bg-olive-dark"
           >
             Discover Beautiful Foods by Beth
-          </Link>
+          </Link>}
         </nav>
 
         {/* Mobile menu button */}
@@ -269,13 +270,13 @@ export default function Header() {
           </div>
           <Link href="/blog" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Blog</Link>
           <Link href="/contact" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Contact</Link>
-          <Link
-            href={foodsHref}
+          {!altFoods && <Link
+            href="/recipes"
             className="mt-3 inline-block rounded-lg bg-olive px-5 py-2.5 text-sm text-white transition-colors hover:bg-olive-dark"
             onClick={() => setMobileOpen(false)}
           >
             Discover Beautiful Foods by Beth
-          </Link>
+          </Link>}
         </nav>
       )}
     </header>
