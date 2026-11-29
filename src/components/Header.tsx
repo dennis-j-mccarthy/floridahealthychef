@@ -35,6 +35,19 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   // Big logo at the top of the page; it shrinks once the visitor scrolls.
   const [scrolled, setScrolled] = useState(false);
+  // Trial nav: once a visitor arrives with ?alt-gallery, Gallery and Beautiful
+  // foods become one "Beautiful foods" link (to /gallery?alt-gallery), second
+  // after Home. Remembered for the tab so the whole site browses that way.
+  const [altFoods, setAltFoods] = useState(false);
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).has("alt-gallery")) sessionStorage.setItem("alt-gallery", "1");
+      setAltFoods(sessionStorage.getItem("alt-gallery") === "1");
+    } catch {
+      setAltFoods(new URLSearchParams(window.location.search).has("alt-gallery"));
+    }
+  }, []);
+  const foodsHref = altFoods ? "/gallery?alt-gallery" : "/recipes";
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -79,24 +92,43 @@ export default function Header() {
               />
             </svg>
           </Link>
-          <Link
-            href="/about"
-            className="text-sm font-normal text-dark transition-colors hover:text-olive"
-          >
-            About
-          </Link>
-          <Link
-            href="/recipes"
-            className="text-sm font-normal text-dark transition-colors hover:text-olive"
-          >
-            Beautiful foods
-          </Link>
-          <Link
-            href="/gallery"
-            className="text-sm font-normal text-dark transition-colors hover:text-olive"
-          >
-            Gallery
-          </Link>
+          {altFoods ? (
+            <>
+              <Link
+                href={foodsHref}
+                className="text-sm font-normal text-dark transition-colors hover:text-olive"
+              >
+                Beautiful foods
+              </Link>
+              <Link
+                href="/about"
+                className="text-sm font-normal text-dark transition-colors hover:text-olive"
+              >
+                About
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/about"
+                className="text-sm font-normal text-dark transition-colors hover:text-olive"
+              >
+                About
+              </Link>
+              <Link
+                href="/recipes"
+                className="text-sm font-normal text-dark transition-colors hover:text-olive"
+              >
+                Beautiful foods
+              </Link>
+              <Link
+                href="/gallery"
+                className="text-sm font-normal text-dark transition-colors hover:text-olive"
+              >
+                Gallery
+              </Link>
+            </>
+          )}
 
           {/* Services dropdown */}
           <div
@@ -162,7 +194,7 @@ export default function Header() {
             Contact
           </Link>
           <Link
-            href="/recipes"
+            href={foodsHref}
             className="rounded-lg bg-olive px-5 py-2.5 text-sm font-normal text-white transition-colors hover:bg-olive-dark"
           >
             Discover Beautiful Foods by Beth
@@ -190,9 +222,18 @@ export default function Header() {
       {/* Mobile nav */}
       {mobileOpen && (
         <nav className="lg:hidden border-t bg-white px-6 pb-6">
-          <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About</Link>
-          <Link href="/recipes" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Beautiful foods</Link>
-          <Link href="/gallery" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Gallery</Link>
+          {altFoods ? (
+            <>
+              <Link href={foodsHref} className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Beautiful foods</Link>
+              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About</Link>
+            </>
+          ) : (
+            <>
+              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About</Link>
+              <Link href="/recipes" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Beautiful foods</Link>
+              <Link href="/gallery" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Gallery</Link>
+            </>
+          )}
           <div className="py-3">
             <button
               className="flex items-center gap-1 text-sm text-dark"
@@ -229,7 +270,7 @@ export default function Header() {
           <Link href="/blog" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Blog</Link>
           <Link href="/contact" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Contact</Link>
           <Link
-            href="/recipes"
+            href={foodsHref}
             className="mt-3 inline-block rounded-lg bg-olive px-5 py-2.5 text-sm text-white transition-colors hover:bg-olive-dark"
             onClick={() => setMobileOpen(false)}
           >
