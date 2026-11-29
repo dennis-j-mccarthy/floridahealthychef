@@ -63,6 +63,20 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
   const [count, setCount] = useState(TILES_DEFAULT); // how many posts to design per run (slider, 1–10)
   const [graphic, setGraphic] = useState<string>(""); // site-relative og path when a concept is on the post
   const [used, setUsed] = useState<number | null>(null);
+  const [swapFor, setSwapFor] = useState<number | null>(null); // which post's photo is being changed
+  // Progress while posts are designed: one request with no partial results, so the bar is
+  // time-based on a per-post estimate, holds at 95% until the posts arrive, then fills.
+  const [genStart, setGenStart] = useState(0);
+  const [genCount, setGenCount] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (busy !== "captions") return;
+    const t = setInterval(() => setTick(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [busy]);
+  const genEstimate = (12 + genCount * 7) * 1000;
+  const genPct = busy === "captions" && genStart ? Math.min(95, Math.round(((tick - genStart) / genEstimate) * 100)) : 0;
+  const genLeft = Math.max(0, Math.ceil((genEstimate - (tick - genStart)) / 1000));
   const [caption, setCaption] = useState("");
   const [scheduledAt, setScheduledAt] = useState("");
   const [draftId, setDraftId] = useState<string | null>(null);
@@ -105,6 +119,7 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
   const writeCaptions = useCallback(async (why: "auto" | "more") => {
     if (!pillarId || !config.ai) return;
     setBusy("captions");
+    setGenStart(Date.now()); setTick(Date.now()); setGenCount(count);
     setNotice(null);
     try {
       const r = await api<{ posts: DesignedPost[] }>("/api/creator/social/concepts", {
@@ -259,45 +274,77 @@ export default function PostMaker({ library, pillars, messages, config }: Props)
               <div className="ui-hint">Changes here apply the next time you press Write more.</div>
             </details>
 
-            {pillarId && (
-              <div className="pm__tiles">
-                <div className="pm__tiles-head">
-                  <b>{busy === "captions" ? `Designing ${count} post${count === 1 ? "" : "s"}…` : tiles.length ? `${tiles.length} post${tiles.length === 1 ? "" : "s"} · ${pillar?.name ?? ""}` : "Nothing written yet"}</b>
-                  <button type="button" className="btn btn--ghost ui-btn-xs" disabled={!config.ai || !!busy} onClick={() => void writeCaptions("more")}>{busy === "captions" ? "…" : `Write ${count} ${tiles.length ? "more" : count === 1 ? "post" : "posts"}`}</button>
-                </div>
-                {!config.ai && <div className="ui-hint">AI is not configured, so write the words on the post itself, right.</div>}
-                {busy === "captions" && !tiles.length && (
-                  <div className="pm__tilegrid" aria-hidden>{Array.from({ length: count }).map((_, i) => <div key={i} className="pm__tile is-ghost" />)}</div>
-                )}
-                {tiles.length > 0 && (
-                  <div className="pm__tilegrid pm__tilegrid--designed">
-                    {tiles.map((t, i) => (
-                      <div key={i} className={`pm__tile pm__tile--designed${used === i ? " is-used" : ""}`}>
-                        <div className="pm__tile-angle"><b>{t.angle}</b><small>{t.theme === "photo-hero" ? "on your picture" : t.theme}</small></div>
-                        <div className="pm__tile-img">
-                          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by our own og route */}
-                          <img src={tilePath(t)} alt={t.statement} loading="lazy" />
-                        </div>
-                        <input className="pm__tile-line" value={t.statement} onChange={(e) => editTile(i, { statement: e.target.value })} aria-label="Statement on the graphic" />
-                        {t.theme !== "checklist" && t.theme !== "steps" && (
-                          <input className="pm__tile-line pm__tile-line--sub" value={t.sub} placeholder={t.theme === "quote" ? "attribution" : "supporting line"} onChange={(e) => editTile(i, { sub: e.target.value })} aria-label="Supporting line" />
-                        )}
-                        <textarea value={t.caption} onChange={(e) => editTile(i, { caption: e.target.value })} rows={4} aria-label={`Caption option ${i + 1}`} />
-                        <div className="pm__tile-foot">
-                          <span className={t.caption.length > limit ? "ui-hint--err" : ""}>{t.caption.length} / {limit}</span>
-                          <span className="ui-row" style={{ gap: 6 }}>
-                            <a className="btn btn--ghost ui-btn-xs" href={tilePath(t)} target="_blank" rel="noreferrer" title="Open the graphic full size">PNG ↗</a>
-                            <button type="button" className={`btn ui-btn-xs${used === i ? " btn--gold" : ""}`} onClick={() => pickTile(i)}>{used === i ? "On the post" : "Use this"}</button>
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
           </section>
+          {pillarId && (
+            <section className={`pm__built${busy === "captions" ? " is-busy" : ""}`} aria-label="Your posts" aria-busy={busy === "captions"}>
+              <div className="pm__tiles-head">
+                <h3 className="pm__built-title"><span>④</span> Your posts <small>{busy === "captions" ? `Designing ${count} post${count === 1 ? "" : "s"}…` : tiles.length ? `${tiles.length} post${tiles.length === 1 ? "" : "s"} · ${pillar?.name ?? ""}` : "Nothing written yet"}</small></h3>
+                <button type="button" className="btn btn--ghost ui-btn-xs" disabled={!config.ai || !!busy} onClick={() => void writeCaptions("more")}>{busy === "captions" ? "…" : `Write ${count} ${tiles.length ? "more" : count === 1 ? "post" : "posts"}`}</button>
+              </div>
+              {busy === "captions" && (
+                <div className="pm__progress" role="status" aria-live="polite">
+                  <b>Designing {genCount} post{genCount === 1 ? "" : "s"}…</b>
+                  <div className="pm__progress-bar"><span style={{ width: `${Math.max(4, genPct)}%` }} /></div>
+                  <small>{genPct >= 95 ? "Almost there…" : `About ${genLeft} second${genLeft === 1 ? "" : "s"} left`} · writing the words, choosing the photos, drawing the graphics</small>
+                </div>
+              )}
+              {!config.ai && <div className="ui-hint">AI is not configured, so write the words on the post itself, right.</div>}
+              {busy === "captions" && !tiles.length && (
+                <div className="pm__tilegrid" aria-hidden>{Array.from({ length: count }).map((_, i) => <div key={i} className="pm__tile is-ghost" />)}</div>
+              )}
+              {tiles.length > 0 && (
+                <div className="pm__tilegrid pm__tilegrid--designed">
+                  {tiles.map((t, i) => (
+                    <div key={i} className={`pm__tile pm__tile--designed${used === i ? " is-used" : ""}`}>
+                      <div className="pm__tile-angle"><b>{t.angle}</b><small>{t.theme === "photo-hero" ? "on your picture" : t.theme}</small></div>
+                      <div className="pm__tile-img">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by our own og route */}
+                        <img src={tilePath(t)} alt={t.statement} loading="lazy" />
+                      </div>
+                      <input className="pm__tile-line" value={t.statement} onChange={(e) => editTile(i, { statement: e.target.value })} aria-label="Statement on the graphic" />
+                      {t.theme !== "checklist" && t.theme !== "steps" && (
+                        <input className="pm__tile-line pm__tile-line--sub" value={t.sub} placeholder={t.theme === "quote" ? "attribution" : "supporting line"} onChange={(e) => editTile(i, { sub: e.target.value })} aria-label="Supporting line" />
+                      )}
+                      <textarea value={t.caption} onChange={(e) => editTile(i, { caption: e.target.value })} rows={4} aria-label={`Caption option ${i + 1}`} />
+                      <div className="pm__tile-foot">
+                        <span className={t.caption.length > limit ? "ui-hint--err" : ""}>{t.caption.length} / {limit}</span>
+                        <span className="ui-row" style={{ gap: 6 }}>
+                          <button type="button" className="btn btn--ghost ui-btn-xs" onClick={() => setSwapFor(i)} title="Put a different picture behind this post">Change photo</button>
+                          <a className="btn btn--ghost ui-btn-xs" href={tilePath(t)} target="_blank" rel="noreferrer" title="Open the graphic full size">PNG ↗</a>
+                          <button type="button" className={`btn ui-btn-xs${used === i ? " btn--gold" : ""}`} onClick={() => pickTile(i)}>{used === i ? "On the post" : "Use this"}</button>
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
         </div>
+
+        {swapFor !== null && tiles[swapFor] && (
+          <div className="pm__swap" role="dialog" aria-modal="true" aria-label="Change the photo on this post" onClick={() => setSwapFor(null)} onKeyDown={(e) => e.key === "Escape" && setSwapFor(null)}>
+            <div className="pm__swap-panel" onClick={(e) => e.stopPropagation()}>
+              <div className="pm__swap-head">
+                <b>Pick a photo for &ldquo;{tiles[swapFor].statement}&rdquo;</b>
+                <button type="button" className="btn btn--ghost ui-btn-xs" onClick={() => setSwapFor(null)}>Cancel</button>
+              </div>
+              <ImageGrid
+                items={library}
+                pillars={pillars}
+                selected={tiles[swapFor].img ?? ""}
+                onSelect={(it) => { editTile(swapFor, { img: it.src }); setSwapFor(null); }}
+                maxHeight={520}
+                compact
+              />
+              {tiles[swapFor].img && (
+                <button type="button" className="ui-linkbtn" style={{ marginTop: 10 }} onClick={() => { editTile(swapFor, { img: "" }); setSwapFor(null); }}>
+                  No photo: use a colour card instead
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Live post + send */}
         <aside className="pm__side">

@@ -102,8 +102,8 @@ export async function GET(req: Request) {
     ) : (
       <div style={{ display: "flex", fontSize: 24, fontWeight: 700, letterSpacing: 5, color: color ?? eye }}>{text}</div>
     );
-  // Photo versions: the owner's picture under a brand-coloured gradient (field = accent, else ink).
-  const tint = tone === "field" ? pal.accent : pal.ink;
+  // Photo versions: the owner's picture under a soft dark gradient so the food keeps its own colour.
+  const tint = pal.ink;
   const Photo = ({ height }: { height?: number }) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={imgUrl} width={w} height={height ?? h} style={{ position: "absolute", top: 0, left: 0, width: "100%", height: height ?? "100%", objectFit: "cover" }} alt="" />
@@ -177,7 +177,7 @@ export async function GET(req: Request) {
     node = (
       <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", fontFamily: family, backgroundColor: tint }}>
         <Photo />
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: `linear-gradient(to top, ${rgba(tint, 0.95)} 10%, ${rgba(tint, 0.62)} 44%, ${rgba(tint, 0)} 76%)` }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", background: `linear-gradient(to top, ${rgba(tint, 0.86)} 8%, ${rgba(tint, 0.45)} 42%, ${rgba(tint, 0)} 72%)` }} />
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end", width: "100%", height: "100%", padding: pad, color: "#fff" }}>
           {quote ? <div style={{ display: "flex", fontSize: 180, fontWeight: 700, lineHeight: 0.6, color: "rgba(255,255,255,0.75)", marginBottom: 6 }}>&ldquo;</div> : <Eyebrow text={eyebrow} color="#fff" />}
           <div style={{ display: "flex", fontSize: sSize, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2, marginTop: quote ? 0 : 10, maxWidth: w - pad * 2 }}>{statement}</div>
