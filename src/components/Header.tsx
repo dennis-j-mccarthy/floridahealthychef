@@ -104,7 +104,7 @@ export default function Header() {
                 href="/about"
                 className="text-sm font-normal text-dark transition-colors hover:text-olive"
               >
-                About
+                About Chef Beth
               </Link>
             </>
           ) : (
@@ -113,7 +113,7 @@ export default function Header() {
                 href="/about"
                 className="text-sm font-normal text-dark transition-colors hover:text-olive"
               >
-                About
+                About Chef Beth
               </Link>
               <Link
                 href="/recipes"
@@ -226,11 +226,11 @@ export default function Header() {
           {altFoods ? (
             <>
               <Link href={foodsHref} className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Beautiful foods</Link>
-              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About</Link>
+              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About Chef Beth</Link>
             </>
           ) : (
             <>
-              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About</Link>
+              <Link href="/about" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>About Chef Beth</Link>
               <Link href="/recipes" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Beautiful foods</Link>
               <Link href="/gallery" className="block py-3 text-sm text-dark" onClick={() => setMobileOpen(false)}>Gallery</Link>
             </>
