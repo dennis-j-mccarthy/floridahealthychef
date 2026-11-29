@@ -187,13 +187,25 @@ export default function FoodsCollection({
               />
               {e.kind === "recipe" ? (
                 <>
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-primary shadow-md" title="Recipe">
-                    <RecipeIcon />
+                  <span className="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary shadow-md">
+                    <RecipeIcon className="h-3.5 w-3.5" /> Recipe
                   </span>
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-14 text-left text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">{e.recipe.category} · Recipe</span>
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pb-3 pt-14 text-left text-white transition-opacity duration-300 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] group-hover:opacity-0 group-focus-visible:opacity-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">{e.recipe.category}</span>
                     <span className="mt-1 block text-base font-normal leading-snug md:text-lg">{e.recipe.title}</span>
-                    <span className="mt-1 hidden text-xs font-light text-white/80 group-hover:block">See the whole recipe →</span>
+                  </span>
+                  {/* Rollover: the tile turns into a recipe card preview with a clear button */}
+                  <span className="pointer-events-none absolute inset-0 z-[1] flex flex-col items-center justify-center bg-dark/75 px-5 text-center text-white opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">{e.recipe.category} recipe</span>
+                    <span className="mt-2 line-clamp-3 max-w-md text-base font-normal leading-snug md:text-xl">{e.recipe.title}</span>
+                    {(e.recipe.time || e.recipe.servings || e.recipe.difficulty) && (
+                      <span className="mt-2 text-xs font-light text-white/80">
+                        {[e.recipe.time, e.recipe.servings && `${e.recipe.servings} portions`, e.recipe.difficulty].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
+                    <span className="mt-4 inline-flex translate-y-2 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-primary shadow-lg transition-transform duration-300 group-hover:translate-y-0">
+                      <RecipeIcon /> See the full recipe
+                    </span>
                   </span>
                 </>
               ) : e.img.caption ? (
