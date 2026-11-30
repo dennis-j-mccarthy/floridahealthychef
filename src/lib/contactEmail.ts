@@ -2,6 +2,7 @@
 // joyfulwellnesswithbeth.com (already verified in Resend); Reply goes to the
 // person who wrote in. Needs RESEND_API_KEY and CONTACT_TO_EMAIL; without
 // them it does nothing and the inquiry is still saved for /admin.
+// CONTACT_CC_EMAIL (default yogabeth@mac.com) gets a copy.
 
 export type ContactInquiry = {
   firstName: string;
@@ -12,6 +13,9 @@ export type ContactInquiry = {
   message: string;
 };
 
+// Every inquiry is also copied to Beth's own inbox (Dennis, 11/30).
+const CC = process.env.CONTACT_CC_EMAIL ?? "yogabeth@mac.com";
+
 const FROM = process.env.CONTACT_FROM_EMAIL || "Beautiful Foods by Beth <inquiries@joyfulwellnesswithbeth.com>";
 
 const esc = (s: string) =>
@@ -21,6 +25,10 @@ export async function emailInquiry(q: ContactInquiry): Promise<"sent" | "skipped
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!key || !to) return "skipped";
+
+  const toList = to.split(",").map((s) => s.trim()).filter(Boolean);
+  const ccList = CC.split(",").map((s) => s.trim()).filter(Boolean)
+    .filter((c) => !toList.some((t) => t.toLowerCase() === c.toLowerCase()));
 
   const name = [q.firstName, q.lastName].filter(Boolean).join(" ") || q.email;
   const rows: [string, string][] = [
@@ -47,7 +55,8 @@ export async function emailInquiry(q: ContactInquiry): Promise<"sent" | "skipped
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: FROM,
-        to: to.split(",").map((s) => s.trim()).filter(Boolean),
+        to: toList,
+        ...(ccList.length ? { cc: ccList } : {}),
         reply_to: q.email,
         subject: `New inquiry from ${name}${q.service ? ` · ${q.service}` : ""}`,
         text,
