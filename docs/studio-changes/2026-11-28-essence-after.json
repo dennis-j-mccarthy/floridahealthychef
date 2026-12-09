@@ -1,0 +1,231 @@
+{
+  "essence": {
+    "essence": {
+      "line": "Beautiful food. Joyful health.",
+      "purpose": "To educate, motivate and inspire people to eat whole, seasonal food, and to fall in love with their lives one healthy choice and mindful bite at a time.",
+      "promise": "A week of beautiful, nourishing, organic food in your fridge, planned around your health goals, and your kitchen left spotless.",
+      "doList": [
+        "Lead with flavor and beauty, then the health",
+        "Seasonal and local — name the ingredient, the market, the season",
+        "Warm, personal, first-person — Beth's voice, Beth's kitchen",
+        "Practical: things a home cook can actually do tonight",
+        "Celebrate clients and their tables",
+        "Food as medicine: whole, organic, seasonal, non-GMO",
+        "Made with love, and you can taste it"
+      ],
+      "dontList": [
+        "Diet-culture language (guilt, 'cheating', 'burning it off')",
+        "Clinical nutrition jargon",
+        "Fads and miracle-ingredient claims",
+        "Preachiness about what people eat",
+        "Stock-photo food that isn't Beth's"
+      ],
+      "voice": {
+        "playful": 55,
+        "formal": 30,
+        "bold": 45
+      },
+      "cta": "Schedule a complimentary 20 minute consultation",
+      "messages": [
+        {
+          "id": "fresh-local-1",
+          "pillar": "fresh-local",
+          "text": "I shop the morning of every cook date, so your food is as fresh as it gets.",
+          "captions": [],
+          "headlines": [
+            "Shopped this morning",
+            "Fresh is a choice"
+          ]
+        },
+        {
+          "id": "fresh-local-2",
+          "pillar": "fresh-local",
+          "text": "Organic, in season and local when I can get it: food the way it is meant to taste.",
+          "captions": [],
+          "headlines": [
+            "In season, on your plate",
+            "Taste the season"
+          ]
+        },
+        {
+          "id": "fresh-local-3",
+          "pillar": "fresh-local",
+          "text": "Wild-caught seafood and pasture-raised meats from farmers who do it right.",
+          "captions": [],
+          "headlines": [
+            "Know where it came from"
+          ]
+        },
+        {
+          "id": "healthy-joy-1",
+          "pillar": "healthy-joy",
+          "text": "Healthy food can be the most beautiful thing on the table.",
+          "captions": [],
+          "headlines": [
+            "Healthy. Never boring.",
+            "Beautiful is healthy"
+          ]
+        },
+        {
+          "id": "healthy-joy-2",
+          "pillar": "healthy-joy",
+          "text": "Your best health is at the tip of your fork, and it should taste wonderful.",
+          "captions": [],
+          "headlines": [
+            "Health at the tip of your fork"
+          ]
+        },
+        {
+          "id": "healthy-joy-3",
+          "pillar": "healthy-joy",
+          "text": "Paleo, vegan, keto, gluten-free or anti-inflammatory, without giving up flavor.",
+          "captions": [],
+          "headlines": [
+            "Every diet. Full flavor."
+          ]
+        },
+        {
+          "id": "behind-the-apron-1",
+          "pillar": "behind-the-apron",
+          "text": "Every meal is made with love, creativity and care. My clients say you can taste it.",
+          "captions": [],
+          "headlines": [
+            "You can taste the love"
+          ]
+        },
+        {
+          "id": "behind-the-apron-2",
+          "pillar": "behind-the-apron",
+          "text": "The kitchen is a sanctuary: a joyful place to cook, gather and connect.",
+          "captions": [],
+          "headlines": [
+            "The kitchen is a sanctuary"
+          ]
+        },
+        {
+          "id": "behind-the-apron-3",
+          "pillar": "behind-the-apron",
+          "text": "A Certified Natural Chef who also teaches yoga and leads women's wellness retreats.",
+          "captions": [],
+          "headlines": [
+            "Chef, yogi, wellness guide"
+          ]
+        },
+        {
+          "id": "client-table-1",
+          "pillar": "client-table",
+          "text": "A week of beautiful, nourishing food in your fridge, and your kitchen left spotless.",
+          "captions": [],
+          "headlines": [
+            "Dinner is done",
+            "A fridge full of joy"
+          ]
+        },
+        {
+          "id": "client-table-2",
+          "pillar": "client-table",
+          "text": "I take the menu planning, shopping and cooking off your plate, so you have time for what you love.",
+          "captions": [],
+          "headlines": [
+            "Take dinner off your list"
+          ]
+        },
+        {
+          "id": "client-table-3",
+          "pillar": "client-table",
+          "text": "Intimate dinner parties and celebrations at home, for up to 20 guests.",
+          "captions": [],
+          "headlines": [
+            "Your party, my kitchen"
+          ]
+        },
+        {
+          "id": "food-as-medicine-1",
+          "pillar": "food-as-medicine",
+          "text": "Food is medicine: the right meals can support your health goals.",
+          "captions": [],
+          "headlines": [
+            "Food is medicine"
+          ]
+        },
+        {
+          "id": "food-as-medicine-2",
+          "pillar": "food-as-medicine",
+          "text": "Whole, unprocessed, non-GMO ingredients chosen for digestion, energy and healing.",
+          "captions": [],
+          "headlines": [
+            "Eat to nourish",
+            "Real food heals"
+          ]
+        },
+        {
+          "id": "food-as-medicine-3",
+          "pillar": "food-as-medicine",
+          "text": "Fall in love with your life, one healthy choice and mindful bite at a time.",
+          "captions": [],
+          "headlines": [
+            "One mindful bite at a time"
+          ]
+        }
+      ],
+      "audiences": [],
+      "updatedAt": "2026-11-28T20:57:08.391Z",
+      "fromDb": true
+    },
+    "pillars": [
+      {
+        "id": "food-as-medicine",
+        "name": "Food as Medicine",
+        "message": "Whole, organic food chosen to nourish and energize: health starts in the kitchen.",
+        "angles": [
+          "One ingredient and what it does for the body",
+          "A meal built around a client's health goal (no names)",
+          "Swapping a processed staple for a whole-food one",
+          "What anti-inflammatory eating looks like on a real plate"
+        ],
+        "hashtags": [
+          "#FoodAsMedicine",
+          "#WholeFoods",
+          "#AntiInflammatory",
+          "#NaplesFL"
+        ],
+        "target": null,
+        "sortOrder": 0,
+        "active": true
+      }
+    ],
+    "tone": {
+      "voice": "Warm, first person, practical. Beth talking to a neighbour who likes to eat well. Specific over clever.",
+      "audience": "Busy households and couples in Southwest Florida who care about eating well and are tired of deciding what's for dinner; hosts planning a small dinner; groups wanting a cooking demonstration.",
+      "style": "400 to 700 words, three to five short paragraphs, one ingredient or one idea per piece, something to try tonight, no headings, no bullet points.",
+      "dos": "Name the season and the market. Describe how it tastes. Say what Beth would do with it this week.",
+      "donts": "Calories, macros, 'guilt-free', 'cheat day', miracle ingredients, lecturing."
+    },
+    "db": true
+  },
+  "pillars": {
+    "pillars": [
+      {
+        "id": "food-as-medicine",
+        "name": "Food as Medicine",
+        "message": "Whole, organic food chosen to nourish and energize: health starts in the kitchen.",
+        "angles": [
+          "One ingredient and what it does for the body",
+          "A meal built around a client's health goal (no names)",
+          "Swapping a processed staple for a whole-food one",
+          "What anti-inflammatory eating looks like on a real plate"
+        ],
+        "hashtags": [
+          "#FoodAsMedicine",
+          "#WholeFoods",
+          "#AntiInflammatory",
+          "#NaplesFL"
+        ],
+        "target": null,
+        "sortOrder": 0,
+        "active": true
+      }
+    ],
+    "db": true
+  }
+}
