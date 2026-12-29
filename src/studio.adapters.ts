@@ -1,5 +1,6 @@
 import { isAdminRequest } from "@/lib/adminAuth";
 import { prisma } from "@/lib/prisma";
+import { recipes } from "@/data/recipes";
 import { absoluteUrl } from "@/lib/seo";
 import type { ContentPost, SitePicture, StudioAdapters } from "@/lib/creator/studio-adapters";
 import { studio } from "@/studio.config";
@@ -7,7 +8,7 @@ import { studio } from "@/studio.config";
 /*
   Beautiful Foods by Beth — how the shared studio reaches this site's data.
   Content = BlogPost rows (JSON block bodies), pictures = GalleryItem rows +
-  studio uploads kept in StudioSetting("studio_uploads"), uploads = Vercel
+  the recipe photos + studio uploads kept in StudioSetting("studio_uploads"), uploads = Vercel
   Blob through saveUpload, subscribers = Signup rows, auth = the admin cookie.
 */
 
@@ -122,7 +123,8 @@ export const adapters: StudioAdapters = {
         readUploads(),
       ]);
       const out: SitePicture[] = gallery.map((g) => ({ src: g.src, label: g.caption || `Gallery ${g.position}`, collection: "gallery", title: g.caption || null }));
-      return out.concat(uploads);
+      const dishes: SitePicture[] = recipes.map((r) => ({ src: r.image, label: r.title, collection: "recipes", title: r.title }));
+      return out.concat(uploads, dishes);
     },
     async add(input) {
       const prev = await readUploads();
