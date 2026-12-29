@@ -6,6 +6,7 @@ import { api, errText } from "@/lib/creator/client";
 import type { BlogTone } from "@/lib/creator/blog-tone";
 import { pillarTagCls, type BrandEssenceRecord, type CoreMessage, type Pillar } from "@/lib/creator/pillars";
 import { COPY } from "@/lib/creator/copy";
+import { studio } from "@/studio.config";
 
 /*
   Tool 1 · Essence. Six accordions, one open at a time, with guidance and
@@ -157,6 +158,20 @@ export default function EssenceClient({ essence, pillars: initialPillars, tone, 
       setBusy(false);
     }
   }
+  const missingPillars = studio.defaults.pillars.filter((d) => !pillars.some((p) => p.id === d.id));
+
+  async function restorePillars() {
+    setBusy(true);
+    try {
+      const r = await api<{ pillars: Pillar[] }>("/api/creator/pillars/restore", { method: "POST", json: {} });
+      setPillars(r.pillars);
+    } catch (e) {
+      setNotice({ kind: "err", text: errText(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function deletePillar(p: Pillar) {
     if (!window.confirm(`Delete the pillar “${p.name}”? Posts and images tagged with it keep their rows; the tag is cleared.`)) return;
     setBusy(true);
@@ -367,6 +382,12 @@ export default function EssenceClient({ essence, pillars: initialPillars, tone, 
                           </div>
                         );
                       })}
+                      {!ro && missingPillars.length > 0 && (
+                        <div style={{ marginTop: 10 }}>
+                          <p className="es-muted">Not in use: {missingPillars.map((p) => p.name).join(", ")}.</p>
+                          <button type="button" className="btn btn--gold ui-btn-sm" disabled={busy} onClick={() => void restorePillars()}>{busy ? "Restoring…" : "Restore original pillars"}</button>
+                        </div>
+                      )}
                       {!ro && <div style={{ marginTop: 10 }}><button type="button" className="btn btn--ghost ui-btn-sm" onClick={() => setEditing({ id: "", name: "", message: "", angles: [], hashtags: [], target: null, sortOrder: pillars.length, active: true })}>+ Add a pillar</button></div>}
                     </div>
                   )}

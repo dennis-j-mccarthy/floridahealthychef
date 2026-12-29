@@ -124,11 +124,32 @@ export class PillarError extends Error {
   }
 }
 
+/**
+ * The defaults only show while the table is empty, so the first write has to
+ * store them; otherwise saving one pillar hides the rest.
+ */
+async function storeDefaultsIfEmpty() {
+  if (await prisma.pillar.count()) return;
+  await prisma.pillar.createMany({ data: DEFAULT_PILLARS, skipDuplicates: true });
+}
+
+/** Add back any default pillar with no row. Existing rows are untouched. */
+export async function restoreDefaultPillars(): Promise<Pillar[]> {
+  const last = await prisma.pillar.aggregate({ _max: { sortOrder: true } });
+  const start = (last._max.sortOrder ?? -1) + 1;
+  await prisma.pillar.createMany({
+    data: DEFAULT_PILLARS.map((p, i) => ({ ...p, sortOrder: start + i })),
+    skipDuplicates: true,
+  });
+  return loadAllPillars();
+}
+
 export async function createPillar(input: PillarInput): Promise<Pillar> {
   const name = input.name ?? "";
   if (!name) throw new PillarError("Give the pillar a name.");
   let id = input.id || slugifyPillarId(name);
   if (!isValidPillarId(id)) id = `pillar-${Date.now().toString(36)}`;
+  await storeDefaultsIfEmpty();
   const taken = await prisma.pillar.findUnique({ where: { id }, select: { id: true } });
   if (taken) throw new PillarError(`A pillar with the id "${id}" already exists.`, 409);
   const last = await prisma.pillar.aggregate({ _max: { sortOrder: true } });
@@ -148,6 +169,7 @@ export async function createPillar(input: PillarInput): Promise<Pillar> {
 }
 
 export async function updatePillar(id: string, input: PillarInput): Promise<Pillar | null> {
+  await storeDefaultsIfEmpty();
   const existing = await prisma.pillar.findUnique({ where: { id } });
   if (!existing) return null;
   if (input.name !== undefined && !input.name) throw new PillarError("The name can't be empty.");
@@ -168,6 +190,7 @@ export async function updatePillar(id: string, input: PillarInput): Promise<Pill
 
 /** Delete a pillar; rows that pointed at it are cleared (never cascaded away). */
 export async function deletePillar(id: string): Promise<boolean> {
+  await storeDefaultsIfEmpty();
   const existing = await prisma.pillar.findUnique({ where: { id }, select: { id: true } });
   if (!existing) return false;
   await prisma.$transaction([
